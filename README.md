@@ -387,9 +387,38 @@ first.
 Integration tests apply the migrations to `DATABASE_URL_TEST` themselves before running and
 truncate its tables between tests — never point it at a database you care about.
 
+## Source images (not in git)
+
+Original photos never go into the repository: they are large, and some are third-party images
+whose use must be cleared first. Keep them in **`storage/source-images/`**, which is git-ignored
+(the whole `/storage/` folder is) and must be filled by hand on each machine:
+
+- `storage/source-images/` — product originals read by `pnpm images:products` (below).
+- `storage/source-images/newsletter/<slug>.webp` — product photos for the newsletter emails.
+
+What the site shows is uploaded through **Admin → Produse → Imagini** and the other admin
+image fields (see [Image storage](#image-storage)); nothing here is served directly.
+
+## Newsletter templates
+
+`newsletters/src/build.mjs` generates the Brevo campaign HTML in the site's design;
+`newsletters/brevo/` holds the committed result and `subiecte.txt` the subjects and preheaders.
+Product cards link to our product pages (`/produs/<slug>`), from where visitors go on to doTERRA,
+so every slug in `build.mjs` must exist on the live site.
+
+- `node newsletters/src/prepare-images.mjs` — email-sized JPG/PNG from
+  `storage/source-images/newsletter/` and `public/og-default.png`, to `newsletters/images/`.
+- `node newsletters/src/build.mjs` — local preview to `newsletters/preview/` (sample name, local
+  images).
+- `IMG_BASE=https://img.mailinblue.com/<account>/images/content_library/original node newsletters/src/build.mjs`
+  — the Brevo version, with Brevo tags and the images already uploaded to Brevo; their hosted
+  names are in `newsletters/src/brevo-urls.json`.
+
+`newsletters/images/` and `newsletters/preview/` are build output and git-ignored.
+
 ## Product photography
 
-`pnpm images:products` turns the original product images in `doTerra uleiuri esentiale poze/`
+`pnpm images:products` turns the original product images in `storage/source-images/`
 into 2000×2000 WebP photographs: the real product in a generated botanical environment, all in
 one consistent style (same camera, light, scale and baseline). The originals are only read.
 

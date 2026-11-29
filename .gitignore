@@ -44,3 +44,7 @@ yarn-error.log*
 
 # npm lockfile from local installs (pnpm-lock.yaml is the source of truth)
 /package-lock.json
+
+# newsletter build output (regenerate with newsletters/src/*.mjs)
+/newsletters/images/
+/newsletters/preview/

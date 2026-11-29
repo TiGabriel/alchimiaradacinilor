@@ -10,7 +10,7 @@
  * name, capitalised as printed on the label.
  */
 
-export const SOURCE_DIR = "doTerra uleiuri esentiale poze";
+export const SOURCE_DIR = "storage/source-images";
 export const OUTPUT_DIR = "storage/product-images";
 export const WORK_DIR = "storage/product-images/work";
 
