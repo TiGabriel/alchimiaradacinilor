@@ -10,9 +10,7 @@ export type ProductCardData = {
   shortDescription: string;
   brandName: string | null;
   productType: ProductType;
-  /** Price on the doTERRA site, minor units (bani). */
-  price: number;
-  /** A referral link is set: show "Cumpără de pe doTERRA" (the link itself stays on the server). */
+  /** A referral link is set: show "Vezi prețul pe doTERRA" (the link itself stays on the server). */
   hasDoterraLink: boolean;
   rating: number | null;
   reviewCount: number;

@@ -13,7 +13,6 @@ const base: ProductFormInput = {
   description: "Lavanda are o notă florală moale, ușor dulceagă, potrivită ritualurilor de seară.",
   usageInfo: "",
   safetyInfo: "",
-  price: "59,90",
   needs: [],
   aromas: [],
   tagIds: [],
@@ -56,10 +55,9 @@ describe("productFormSchema", () => {
     ).toHaveProperty("kitItems.0.quantity");
   });
 
-  it("normalises money, SKU and type-specific attributes", () => {
+  it("normalises SKU and type-specific attributes", () => {
     const parsed = productFormSchema.parse(base);
     expect(parsed).toMatchObject({
-      price: 5990,
       sku: "AR-LAV-10",
       brandId: null,
       usageInfo: null,
@@ -69,9 +67,11 @@ describe("productFormSchema", () => {
     expect(parsed.attributes).not.toHaveProperty("tankCapacityMl");
   });
 
-  it("rejects invalid prices and slugs", () => {
-    expect(errors({ ...base, price: "0" })).toHaveProperty("price");
-    expect(errors({ ...base, price: "abc" })).toHaveProperty("price");
+  it("has no price field: prices are only shown on doTERRA", () => {
+    expect(productFormSchema.parse({ ...base, price: "59,90" })).not.toHaveProperty("price");
+  });
+
+  it("rejects invalid slugs and a missing category", () => {
     expect(errors({ ...base, slug: "Lavandă Mare" })).toHaveProperty("slug");
     expect(errors({ ...base, categoryId: "" })).toHaveProperty("categoryId");
   });
@@ -102,8 +102,8 @@ describe("productFormSchema", () => {
     expect(parsed).toMatchObject({
       referralUrl: null,
       doterraItemNumber: null,
-      priceChecked: false,
     });
+    expect(parsed).not.toHaveProperty("priceChecked");
     expect(
       productFormSchema.parse({
         ...base,

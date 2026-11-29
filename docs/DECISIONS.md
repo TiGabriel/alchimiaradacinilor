@@ -597,7 +597,7 @@ confirmed email can write one review per product; moderation is unchanged. The "
 verificată" badge stays tied to `reviews.orderItemId` until a doTERRA-order check is designed
 (PIVOT_PLAN § 4.6).
 
-### D-088 · Prices are the doTERRA price, shown as information
+### D-088 · Prices are the doTERRA price, shown as information (superseded by D-093)
 
 `Product.price` holds the price a visitor sees on the doTERRA site, without markup; compare-at
 prices, stock and VAT settings are gone. The product page labels it "Preț pe site-ul doTERRA" and
@@ -630,8 +630,27 @@ a short "Link de recomandare · Ce înseamnă" note that links to `/cum-cumpar#r
 The owner wants the products that can actually be bought (those with a referral link) to be as
 visible as possible. `linkedFirst` (`services/catalog/product-types.ts`) is a stable partition:
 linked products first, the existing order kept inside each group. The catalogue applies it before
-every sort and before pagination (so "Preț crescător" sorts within each group), `getProductCards`
+every sort and before pagination (so every sort works within each group), `getProductCards`
 applies it to every list built from ids, and ranked lists that map cards back by id (quiz results,
 recommendations) apply it themselves. Ritual steps are a sequence and the home "esențiale" are
 curated by hand, so both keep their order. The home page has its own "Disponibile pe doTERRA"
 section right under the hero.
+
+### D-093 · No prices on the site
+
+A price typed into the admin goes stale as soon as doTERRA changes it, and the site must never show
+a price different from the real one. There is no official, permitted source for live doTERRA
+Romania retail prices (no public API or feed; the Romanian shop is served by the EU market site, in
+euro), and scraping doTERRA pages is not acceptable. So the site shows **no price anywhere**: cards,
+product pages, quick view, kits, rituals, search, recommendations, quiz results, account pages,
+newsletters, emails, meta tags, JSON-LD (no `offers`) and the sitemap. Price filters and price
+sorts are gone; old links that still carry them are ignored. Every product has a "Vezi prețul pe
+doTERRA" button (new tab, `rel="sponsored nofollow noopener"`, through the D-089 counter); without
+a link it reads "Link indisponibil momentan".
+
+The data is kept: `products.price` stays (default 0 for new products, never written or read by the
+app) and `quiz_answers.maxPrice` stays (always null). The admin forms no longer have price fields.
+The quiz budget question ("buget", answers in lei) became "Cu câte produse vrei să începi?"; its
+answers steer the product types (single oils and blends, or kits and diffusers) instead of a price
+ceiling, and the engine has no budget penalty any more (migration `20261129120000_no_prices`).
+If an official price source ever appears, live prices can come back behind it, never typed by hand.

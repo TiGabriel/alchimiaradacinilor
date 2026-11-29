@@ -46,7 +46,6 @@ function productInput(categoryId: string, overrides: Record<string, unknown> = {
     description: "O notă florală moale, potrivită ritualurilor de seară și momentelor calme.",
     usageInfo: "",
     safetyInfo: "",
-    price: "59,90",
     needs: [],
     aromas: [],
     tagIds: [],
@@ -113,16 +112,16 @@ describe("product admin", () => {
     );
     let product = await getAdminProduct(admin, id);
     expect(product).toMatchObject({
-      price: 5990,
       sku: "LAV-TEST",
       attributes: { volumeMl: 10 },
     });
     expect(product?.seo).toMatchObject({ seoTitle: "Lavandă" });
     expect(product?.needs).toEqual([{ needId: need.id, relevance: 3 }]);
 
-    await saveProduct(admin, productInput(cat.id, { price: "64,90", needs: [], tagIds: [] }), id);
+    await saveProduct(admin, productInput(cat.id, { needs: [], tagIds: [] }), id);
     product = await getAdminProduct(admin, id);
-    expect(product).toMatchObject({ price: 6490 });
+    // No price is asked for; the stored one is kept as it was (D-093).
+    expect(product).toMatchObject({ price: 0 });
     expect(product?.needs).toEqual([]);
     expect(product?.tags).toEqual([]);
     expect(product?.aromaProfiles).toEqual([]);

@@ -62,7 +62,6 @@ export async function listAdminProducts(actor: Actor, filter: ProductListFilter)
         name: true,
         slug: true,
         sku: true,
-        price: true,
         referralUrl: true,
         linkStatus: true,
         active: true,
@@ -171,13 +170,10 @@ export async function saveProduct(actor: Actor, raw: unknown, id?: string) {
     const existing = id
       ? await tx.product.findUnique({
           where: { id },
-          select: { id: true, seoId: true, price: true, referralUrl: true },
+          select: { id: true, seoId: true, referralUrl: true },
         })
       : null;
     if (id && !existing) throw new AdminError("Produsul nu mai există.");
-    const now = new Date();
-    // A new or changed price was just copied from doTERRA; an unchanged one only when confirmed.
-    const priceChecked = !existing || existing.price !== input.price || input.priceChecked;
     const linkChanged = existing?.referralUrl !== input.referralUrl;
 
     const seoId = await upsertSeo(tx, existing?.seoId ?? null, input.seo);
@@ -193,8 +189,6 @@ export async function saveProduct(actor: Actor, raw: unknown, id?: string) {
       description: input.description,
       usageInfo: input.usageInfo ?? null,
       safetyInfo: input.safetyInfo ?? null,
-      price: input.price,
-      ...(priceChecked ? { priceCheckedAt: now } : {}),
       referralUrl: input.referralUrl,
       doterraItemNumber: input.doterraItemNumber,
       // A new link has not been tested yet.

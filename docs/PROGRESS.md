@@ -167,6 +167,47 @@ data. Not done yet: a browser pass on the changed pages and on `/admin/setari/cu
 
 **Before deploying phases 4–5**: no migration; deploy after phases 2–3.
 
+## No prices on the site (2026-11-29, branch `import-content`)
+
+Goal: the site never shows a price that differs from the real doTERRA price (D-093).
+
+- **Price source:** no official, permitted source for live doTERRA Romania retail prices exists
+  (no public API or feed; the Romanian shop is the EU market site, in euro). doTERRA pages are not
+  scraped. So every price display was removed instead.
+- **Removed:** prices on product cards, product pages, quick view, kits, the home "esențiale",
+  rituals, journal product cards, search suggestions, quiz results, recommendations, account pages;
+  the price filter, the price chip and the "Preț" sorts (old `pret*` URL parameters are ignored);
+  `src/lib/money.ts` and the `Price` component. JSON-LD, meta tags, the sitemap, emails and the
+  three newsletters had no price.
+- **Button:** "Vezi prețul pe doTERRA" (new tab, `rel="sponsored nofollow noopener"`, through the
+  click counter, new source `lista` for cards); without a link, "Link indisponibil momentan".
+  The home "esențiale" list shows the button under each description at every width.
+- **Admin:** no price field in the product form or list; the quiz editor has no "Buget max."
+  field. The settings lost `budgetPenalty`.
+- **Quiz:** "Ce buget ai în minte?" (answers in lei) became "Cu câte produse vrei să începi?":
+  "Vreau să încep cu 1–2 produse" (single oils and blends), "Vreau un set mai complet" (kits and
+  diffusers), "Nu contează". Same change in the seed, in `data/imports/` and, for existing
+  databases, in migration `20261129120000_no_prices` (which also updates the stored referral
+  disclosure text). The engine has no budget penalty.
+- **Data kept:** `products.price` (default 0 now) and `quiz_answers.maxPrice` (set to null).
+- **Copy:** FAQ, Despre, Termeni (Prețuri), Transparență afiliere, Cum cumpăr explain that the price
+  is only shown on doTERRA.
+- **Cleanup:** the `import_*.sql` files moved to `data/imports/` with a README (not run anywhere).
+  README: shop-era sections removed, duplicated deploy commands merged into "First data in
+  production", new "Local copy of the live catalogue" (read-only export from a Neon branch),
+  `pnpm images:products` explained with an image-rights note.
+
+**Checks (2026-11-29)**: `pnpm check` (48 files, 282 tests), `pnpm test:integration` (13 suites,
+84 tests), `pnpm build`. Local database only: `prisma migrate deploy` applied
+`20261025120000_archive_commerce`, `20261025180000_doterra_links` and `20261129120000_no_prices`.
+Browser pass (headless Chrome, 1440×900 and 390×844) on the home page, a product with and
+without a link, a kit, the listing (with old price parameters), quick view, the search page and
+palette, a ritual and a full quiz run to its result: no amount, currency, price meta or JSON-LD
+offer anywhere, no horizontal scroll on mobile.
+
+**Before deploying**: run `pnpm db:deploy` in production for the three migrations above (phases
+2–3 and this one), after a backup.
+
 ## Local copy of production data (2026-10-25)
 
 - The local `alchimia` database (port 5433) was replaced by the production dump (backup of the
@@ -196,6 +237,8 @@ command, file name, table row counts.
 Commerce-looking names that stay on purpose after phase 2 (with the reason) go here.
 
 - `products.compare_at_price` and `products.stock` columns: unused, dropped in phase 6.
+- `products.price` and `quiz_answers.maxPrice`: no longer shown or written (D-093), kept as
+  history.
 - `reviews.orderItemId`: keeps the link of any review written while the shop sold; drives the
   "Cumpărare verificată" badge until phase 6 replaces it.
 - Old `?stoc=1` catalogue links: the parameter is ignored (the page still works), not redirected.

@@ -19,7 +19,6 @@ export const productSource: SearchSource = {
         sku: true,
         shortDescription: true,
         productType: true,
-        price: true,
         brand: { select: { name: true } },
         category: { select: { name: true, parent: { select: { name: true } } } },
         tags: { select: { tag: { select: { name: true } } } },
@@ -52,7 +51,6 @@ export const productSource: SearchSource = {
         ...p.aromaProfiles.map((a) => a.aromaProfile.name),
       ].filter(Boolean),
       meta: {
-        price: p.price,
         productType: p.productType,
         image: p.images[0]?.media.url ?? null,
         tone: p.aromaProfiles[0]?.aromaProfile.colorHex ?? null,

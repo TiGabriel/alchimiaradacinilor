@@ -10,11 +10,10 @@
 
 export type ListingRow = {
   id: string;
-  price: number;
   rating: number | null;
   reviewCount: number;
   featured: boolean;
-  /** Has a doTERRA referral link: listed before products that show "Link în curând". */
+  /** Has a doTERRA referral link: listed before products that show "Link indisponibil momentan". */
   hasLink: boolean;
   createdAt: Date;
   brand: string | null;
@@ -28,8 +27,6 @@ export type ListingRow = {
 export const SORT_OPTIONS = [
   { value: "recomandate", label: "Recomandate" },
   { value: "noi", label: "Cele mai noi" },
-  { value: "pret-crescator", label: "Preț crescător" },
-  { value: "pret-descrescator", label: "Preț descrescător" },
   { value: "rating", label: "Rating" },
 ] as const;
 
@@ -45,9 +42,6 @@ export type CatalogFilters = {
   eticheta: string[];
   nevoie: string[];
   aroma: string[];
-  /** Whole RON, inclusive. */
-  pretMin: number | null;
-  pretMax: number | null;
   /** Minimum average rating (1–5). */
   rating: number | null;
   sort: SortKey;
@@ -60,8 +54,6 @@ export const EMPTY_FILTERS: CatalogFilters = {
   eticheta: [],
   nevoie: [],
   aroma: [],
-  pretMin: null,
-  pretMax: null,
   rating: null,
   sort: DEFAULT_SORT,
   page: 1,
@@ -105,13 +97,6 @@ export function parseCatalogParams(params: RawParams): CatalogFilters {
     const raw = readParam(params, facet);
     if (raw) filters[facet] = slugList(raw);
   }
-  const min = intParam(readParam(params, "pret_min"), 0, 1_000_000);
-  const max = intParam(readParam(params, "pret_max"), 0, 1_000_000);
-  if (min != null) filters.pretMin = min;
-  if (max != null) filters.pretMax = max;
-  if (filters.pretMin != null && filters.pretMax != null && filters.pretMin > filters.pretMax) {
-    [filters.pretMin, filters.pretMax] = [filters.pretMax, filters.pretMin];
-  }
   const rating = intParam(readParam(params, "rating"), 1, 5);
   if (rating != null) filters.rating = rating;
   const sort = readParam(params, "sortare");
@@ -127,8 +112,6 @@ export function serializeCatalogParams(filters: CatalogFilters): string {
   for (const facet of MULTI_FACETS) {
     if (filters[facet].length) params.set(facet, [...filters[facet]].sort().join(","));
   }
-  if (filters.pretMin != null) params.set("pret_min", String(filters.pretMin));
-  if (filters.pretMax != null) params.set("pret_max", String(filters.pretMax));
   if (filters.rating != null) params.set("rating", String(filters.rating));
   if (filters.sort !== DEFAULT_SORT) params.set("sortare", filters.sort);
   if (filters.page > 1) params.set("pagina", String(filters.page));
@@ -136,16 +119,12 @@ export function serializeCatalogParams(filters: CatalogFilters): string {
 }
 
 export function countActiveFilters(filters: CatalogFilters): number {
-  return (
-    MULTI_FACETS.reduce((n, f) => n + filters[f].length, 0) +
-    (filters.pretMin != null || filters.pretMax != null ? 1 : 0) +
-    (filters.rating != null ? 1 : 0)
-  );
+  return MULTI_FACETS.reduce((n, f) => n + filters[f].length, 0) + (filters.rating != null ? 1 : 0);
 }
 
 // ── Filtering ───────────────────────────────────────────────────────────────
 
-type FacetKey = MultiFacet | "pret" | "rating";
+type FacetKey = MultiFacet | "rating";
 
 /** OR within a facet, AND across facets. `except` skips one facet (for disjunctive counts). */
 export function matchesFilters(
@@ -157,10 +136,6 @@ export function matchesFilters(
     if (facet === except) continue;
     const wanted = filters[facet];
     if (wanted.length && !rowField[facet](row).some((v) => wanted.includes(v))) return false;
-  }
-  if (except !== "pret") {
-    if (filters.pretMin != null && row.price < filters.pretMin * 100) return false;
-    if (filters.pretMax != null && row.price > filters.pretMax * 100) return false;
   }
   if (except !== "rating" && filters.rating != null && (row.rating ?? 0) < filters.rating)
     return false;
@@ -182,8 +157,6 @@ export function sortRows(rows: ListingRow[], sort: SortKey): ListingRow[] {
   const compare: Record<SortKey, (a: ListingRow, b: ListingRow) => number> = {
     recomandate: (a, b) => Number(b.featured) - Number(a.featured) || byRating(a, b) || tie(a, b),
     noi: (a, b) => tie(a, b),
-    "pret-crescator": (a, b) => a.price - b.price || tie(a, b),
-    "pret-descrescator": (a, b) => b.price - a.price || tie(a, b),
     rating: (a, b) => byRating(a, b) || tie(a, b),
   };
   return [...rows].sort((a, b) => Number(b.hasLink) - Number(a.hasLink) || compare[sort](a, b));
@@ -199,7 +172,6 @@ export type FacetLabels = Record<
 >;
 
 export type Facets = Record<MultiFacet, FacetOption[]> & {
-  price: { min: number; max: number } | null;
   rating: FacetOption[];
 };
 
@@ -237,14 +209,6 @@ export function computeFacets(
       .map(({ position: _position, ...option }) => option);
   }
 
-  // Bounds come from the whole scope so they stay stable while filtering.
-  const price = rows.length
-    ? {
-        min: Math.floor(Math.min(...rows.map((r) => r.price)) / 100),
-        max: Math.ceil(Math.max(...rows.map((r) => r.price)) / 100),
-      }
-    : null;
-
   const ratingRows = rows.filter((r) => matchesFilters(r, filters, "rating"));
   const rating = [4, 3, 2]
     .map((min) => ({
@@ -254,7 +218,7 @@ export function computeFacets(
     }))
     .filter((o) => o.count > 0 || String(filters.rating) === o.value);
 
-  return { ...multi, price, rating };
+  return { ...multi, rating };
 }
 
 // ── Putting it together ─────────────────────────────────────────────────────

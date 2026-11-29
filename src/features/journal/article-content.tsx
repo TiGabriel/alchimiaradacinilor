@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ProductImage } from "@/components/media/product-image";
 import { Markdown } from "@/components/ui/markdown";
-import { Price } from "@/components/ui/price";
+import { DoterraButton } from "@/features/catalog/doterra-button";
 import { getProductCards } from "@/services/catalog/products";
 import { productHref } from "@/services/catalog/product-types";
 import { embeddedSlugs, parseArticleContent } from "@/services/journal/content";
@@ -57,7 +57,7 @@ export async function ArticleContent({ content }: { content: string }) {
                   {p.name}
                 </Link>
                 <span className="line-clamp-1 text-sm text-ink-muted">{p.shortDescription}</span>
-                <Price price={p.price} size="sm" />
+                <DoterraButton product={p} source="jurnal" size="sm" className="mt-1 w-fit" />
               </div>
             </aside>
           );

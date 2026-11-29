@@ -27,13 +27,6 @@ export function ActiveFilters({ facets }: { facets: Facets }) {
       });
     }
   }
-  if (filters.pretMin != null || filters.pretMax != null) {
-    chips.push({
-      key: "pret",
-      label: `${filters.pretMin ?? 0} – ${filters.pretMax ?? "∞"} RON`,
-      remove: () => update({ pretMin: null, pretMax: null }),
-    });
-  }
   if (filters.rating != null) {
     chips.push({
       key: "rating",

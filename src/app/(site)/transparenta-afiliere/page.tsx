@@ -36,7 +36,7 @@ export default async function AffiliateDisclosurePage() {
             <>
               <p>{affiliate.disclosureLong}</p>
               <p>
-                Le recunoști după butonul „Cumpără de pe doTERRA”, care deschide produsul într-o
+                Le recunoști după butonul „Vezi prețul pe doTERRA”, care deschide produsul într-o
                 filă nouă, pe site-ul doTERRA. Lângă fiecare buton scrie că este un link de
                 recomandare.
               </p>
@@ -65,8 +65,8 @@ export default async function AffiliateDisclosurePage() {
                 doTERRA.
               </li>
               <li>
-                Prețurile afișate la noi sunt cele de pe site-ul doTERRA, cu data la care le-am
-                verificat. Prețul valabil este cel afișat de doTERRA în momentul comenzii.
+                Nu afișăm prețuri: îl vezi pe site-ul doTERRA, unde prețul valabil este cel din
+                momentul comenzii.
               </li>
               <li>
                 Nu ești obligat să folosești linkurile noastre ca să citești sau să folosești
@@ -92,7 +92,7 @@ export default async function AffiliateDisclosurePage() {
           title: "Ce date folosim",
           body: (
             <p>
-              Numărăm de câte ori este apăsat fiecare buton „Cumpără de pe doTERRA”, pe zile și pe
+              Numărăm de câte ori este apăsat fiecare buton „Vezi prețul pe doTERRA”, pe zile și pe
               locul din site. Nu păstrăm cine a apăsat și nu folosim cookie-uri pentru asta. Ce se
               întâmplă după ce ajungi pe site-ul doTERRA ține de politica lor de confidențialitate.
               Detalii în{" "}

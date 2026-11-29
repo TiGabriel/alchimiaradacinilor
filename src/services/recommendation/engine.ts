@@ -15,9 +15,6 @@ export type Signal = { kind: SignalKind; key: string; label: string; weight: num
 
 export type Criteria = {
   signals: Signal[];
-  /** Products priced above this (bani) are penalised. */
-  maxPrice?: number | null;
-  budgetLabel?: string | null;
   /** Personal context — pass only when the customer consented to personalisation. */
   context?: {
     wishlistIds?: readonly string[];
@@ -32,7 +29,6 @@ export type EngineWeights = {
   aroma: number;
   tag: number;
   productType: number;
-  budgetPenalty: number;
   wishlistAffinity: number;
   routineAffinity: number;
   viewedAffinity: number;
@@ -49,8 +45,6 @@ export type Profile = {
 export type ProductCandidate = Profile & {
   id: string;
   name: string;
-  /** Price on the doTERRA site (bani). */
-  price: number;
   active: boolean;
   featured: boolean;
   rating: number | null;
@@ -60,7 +54,7 @@ export type ProductCandidate = Profile & {
 export type Contribution = {
   label: string;
   points: number;
-  source: "choice" | "context" | "budget";
+  source: "choice" | "context";
 };
 
 export type Ranked<T> = {
@@ -176,13 +170,6 @@ export function rankProducts(
         source: "context",
       });
     }
-    if (criteria.maxPrice != null && product.price > criteria.maxPrice) {
-      contributions.push({
-        label: criteria.budgetLabel ?? "buget",
-        points: -weights.budgetPenalty,
-        source: "budget",
-      });
-    }
 
     const score = round(contributions.reduce((sum, c) => sum + c.points, 0));
     if (score <= 0) continue;
@@ -195,7 +182,7 @@ export function rankProducts(
 
 /**
  * Generic ranking for non-product items (routines, articles): same scoring,
- * no stock/price rules. Ties break on `title`, then id.
+ * no product-only rules. Ties break on `title`, then id.
  */
 export function rankProfiles<T extends Profile & { id: string; title: string }>(
   criteria: Criteria,
@@ -225,18 +212,15 @@ export function rankProfiles<T extends Profile & { id: string; title: string }>(
 export type AnswerConfig = {
   id: string;
   text: string;
-  maxPrice: number | null;
   needs: Array<{ key: string; label: string; weight: number }>;
   aromas: Array<{ key: string; label: string; weight: number }>;
   tags: Array<{ key: string; label: string; weight: number }>;
   productTypes: Array<{ type: ProductType; label: string; weight: number }>;
 };
 
-/** Quiz answers → criteria. The tightest budget wins. */
+/** Quiz answers → criteria. */
 export function criteriaFromAnswers(answers: AnswerConfig[]): Criteria {
   const signals: Signal[] = [];
-  let maxPrice: number | null = null;
-  let budgetLabel: string | null = null;
   for (const a of answers) {
     signals.push(
       ...a.needs.map((n) => ({
@@ -264,12 +248,8 @@ export function criteriaFromAnswers(answers: AnswerConfig[]): Criteria {
         weight: n.weight,
       })),
     );
-    if (a.maxPrice != null && (maxPrice == null || a.maxPrice < maxPrice)) {
-      maxPrice = a.maxPrice;
-      budgetLabel = a.text;
-    }
   }
-  return { signals: mergeSignals(signals), maxPrice, budgetLabel };
+  return { signals: mergeSignals(signals) };
 }
 
 /** Selected needs (e.g. /descopera/[nevoie]) → criteria. */

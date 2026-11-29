@@ -5,7 +5,6 @@ import Link from "next/link";
 
 import { ProductImage } from "@/components/media/product-image";
 import { Button } from "@/components/ui/button";
-import { Price } from "@/components/ui/price";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { DoterraButton } from "@/features/catalog/doterra-button";
 import { WishlistButton } from "@/features/wishlist/wishlist-button";
@@ -55,10 +54,6 @@ export function PrimaryRecommendation({
             <p className="text-forest-deep">{reason}</p>
           </div>
         ) : null}
-        <div className="flex flex-col gap-0.5">
-          <Price price={product.price} size="lg" />
-          <span className="text-xs text-ink-muted">Preț pe site-ul doTERRA</span>
-        </div>
         <div className="mt-auto flex flex-col gap-3">
           <DoterraButton product={product} source="quiz" size="lg" block note />
           <div className="flex flex-wrap gap-3">

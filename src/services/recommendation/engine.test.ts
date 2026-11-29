@@ -19,7 +19,6 @@ const weights: EngineWeights = {
   aroma: 1.5,
   tag: 1,
   productType: 1.5,
-  budgetPenalty: 6,
   wishlistAffinity: 1,
   routineAffinity: 1,
   viewedAffinity: 0.5,
@@ -27,7 +26,6 @@ const weights: EngineWeights = {
 
 const product = (o: Partial<ProductCandidate> & { id: string }): ProductCandidate => ({
   name: o.id,
-  price: 5000,
   active: true,
   featured: false,
   rating: null,
@@ -55,7 +53,6 @@ const lemon = product({
 const blend = product({
   id: "blend",
   productType: "BLEND",
-  price: 7900,
   needs: [
     { key: "seara", relevance: 3 },
     { key: "relaxare", relevance: 3 },
@@ -65,7 +62,6 @@ const blend = product({
 const diffuser = product({
   id: "diffuser",
   productType: "DIFFUSER",
-  price: 18900,
   needs: [{ key: "casa", relevance: 2 }],
 });
 
@@ -182,17 +178,6 @@ describe("rankProducts", () => {
     ).toEqual([]);
   });
 
-  it("penalises products above the budget", () => {
-    const criteria = {
-      signals: [sig("need", "seara", 2)],
-      maxPrice: 6000,
-      budgetLabel: "Până în 60 lei",
-    };
-    const ranked = rankProducts(criteria, [blend, lavender], weights);
-    expect(ranked.map((r) => r.item.id)).toEqual(["lavender", "blend"]);
-    expect(ranked[1]!.contributions.at(-1)).toMatchObject({ source: "budget", points: -6 });
-  });
-
   it("adds consented context affinities", () => {
     const criteria = { signals: [sig("need", "seara", 1)], context: { wishlistIds: ["blend"] } };
     const ranked = rankProducts(criteria, [lavender, blend], weights);
@@ -225,7 +210,7 @@ describe("explanations", () => {
   });
 
   it("never mentions negative contributions and falls back gracefully", () => {
-    expect(explain([{ label: "Buget", points: -6, source: "budget" }])).toBe(
+    expect(explain([{ label: "Difuzor", points: -6, source: "choice" }])).toBe(
       "Recomandat pentru tine.",
     );
     expect(
@@ -240,7 +225,6 @@ describe("explanations", () => {
 describe("criteria builders", () => {
   const answer = (o: Partial<AnswerConfig> & { id: string }): AnswerConfig => ({
     text: o.id,
-    maxPrice: null,
     needs: [],
     aromas: [],
     tags: [],
@@ -248,22 +232,43 @@ describe("criteria builders", () => {
     ...o,
   });
 
-  it("merges repeated signals from several answers and keeps the tightest budget", () => {
+  it("merges repeated signals from several answers", () => {
     const criteria = criteriaFromAnswers([
-      answer({ id: "a", needs: [{ key: "seara", label: "Seară", weight: 3 }], maxPrice: 15000 }),
-      answer({
-        id: "b",
-        text: "Până în 60 lei",
-        needs: [{ key: "seara", label: "Seară", weight: 2 }],
-        maxPrice: 6000,
-      }),
+      answer({ id: "a", needs: [{ key: "seara", label: "Seară", weight: 3 }] }),
+      answer({ id: "b", needs: [{ key: "seara", label: "Seară", weight: 2 }] }),
       answer({ id: "c", productTypes: [{ type: "DIFFUSER", label: "Difuzor", weight: -6 }] }),
     ]);
     expect(criteria.signals).toEqual([
       { kind: "need", key: "seara", label: "Seară", weight: 5 },
       { kind: "productType", key: "DIFFUSER", label: "Difuzor", weight: -6 },
     ]);
-    expect(criteria).toMatchObject({ maxPrice: 6000, budgetLabel: "Până în 60 lei" });
+    expect(Object.keys(criteria)).toEqual(["signals"]);
+  });
+
+  it("how many products to start with steers the product types, not prices", () => {
+    const kit = product({ id: "kit", productType: "KIT", needs: [{ key: "seara", relevance: 3 }] });
+    const oil = product({ id: "oil", needs: [{ key: "seara", relevance: 3 }] });
+    const evening = answer({ id: "seara", needs: [{ key: "seara", label: "Seară", weight: 2 }] });
+    const fewer = answer({
+      id: "1-2-produse",
+      text: "Vreau să încep cu 1–2 produse",
+      productTypes: [
+        { type: "INDIVIDUAL_OIL", label: "Ulei individual", weight: 1 },
+        { type: "BLEND", label: "Amestec", weight: 1 },
+      ],
+    });
+    const fuller = answer({
+      id: "set-complet",
+      text: "Vreau un set mai complet",
+      productTypes: [
+        { type: "KIT", label: "Kit", weight: 1 },
+        { type: "DIFFUSER", label: "Difuzor", weight: 1 },
+      ],
+    });
+    const order = (answers: AnswerConfig[]) =>
+      rankProducts(criteriaFromAnswers(answers), [oil, kit], weights).map((r) => r.item.id);
+    expect(order([evening, fewer])).toEqual(["oil", "kit"]);
+    expect(order([evening, fuller])).toEqual(["kit", "oil"]);
   });
 
   it("drops signals whose weights cancel out", () => {

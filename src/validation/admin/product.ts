@@ -4,7 +4,7 @@ import { ProductType } from "@/generated/prisma/enums";
 
 import { productAttributeSchemas } from "../product";
 
-import { claimFree, moneySchema, optionalId, optionalText, seoSchema, slugSchema } from "./common";
+import { claimFree, optionalId, optionalText, seoSchema, slugSchema } from "./common";
 
 const numberField = z
   .union([z.string(), z.number()])
@@ -51,10 +51,6 @@ export const productFormSchema = z
     description: claimFree(z.string().trim().min(20, "Cel puțin 20 de caractere.").max(20_000)),
     usageInfo: claimFree(optionalText(5000)),
     safetyInfo: optionalText(5000),
-    /** The price on the doTERRA site. */
-    price: moneySchema.refine((v) => v > 0, "Prețul trebuie să fie mai mare decât 0."),
-    /** Ticked when the admin re-checked an unchanged price on doTERRA today. */
-    priceChecked: z.boolean().default(false),
     /** Full doTERRA referral link; the allowed domains (a setting) are checked by the service. */
     referralUrl: z
       .union([

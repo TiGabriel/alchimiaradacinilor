@@ -7,12 +7,12 @@ import { useState } from "react";
 import { ProductSprigs } from "@/components/media/image-placeholder";
 import { ProductImage } from "@/components/media/product-image";
 import { SmartImage } from "@/components/media/smart-image";
-import { Price } from "@/components/ui/price";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { WishlistButton } from "@/features/wishlist/wishlist-button";
 import { cn } from "@/lib/utils";
 import { productHref, type ProductCardData } from "@/services/catalog/product-types";
 
+import { DoterraButton } from "./doterra-button";
 import { ProductBadges } from "./product-badges";
 import { QuickView } from "./quick-view";
 
@@ -119,7 +119,14 @@ export function ProductCard({
             className="mt-0.5"
           />
         ) : null}
-        <Price price={product.price} size="sm" className="mt-auto pt-1" />
+        {/* Above the card's full-size link overlay, so it stays clickable. */}
+        <DoterraButton
+          product={product}
+          source="lista"
+          size="sm"
+          block
+          className="relative z-10 mt-auto pt-2"
+        />
       </div>
 
       {quickView ? (

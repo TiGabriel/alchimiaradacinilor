@@ -195,9 +195,8 @@ function Preview({ colors, samplePhoto }: { colors: Palette; samplePhoto: string
           <div className="flex flex-col gap-1.5 p-3">
             <p className="font-display text-base">Lavandă</p>
             <RatingStars value={4.5} size="sm" />
-            <p className="text-xs text-ink-muted">Preț pe doTERRA: 129 lei</p>
             <span className="mt-1 rounded-full bg-forest py-1.5 text-center text-xs font-semibold text-ink-inverse">
-              Cumpără de pe doTERRA
+              Vezi prețul pe doTERRA
             </span>
           </div>
         </div>

@@ -31,7 +31,7 @@ const principles = [
   },
   {
     title: "Totul la vedere",
-    body: "Nu vindem produse: îți spunem ce ne place și de ce, cu prețul exact de pe site-ul doTERRA, de unde le cumperi. Butoanele către doTERRA sunt linkuri de recomandare și scrie asta lângă fiecare. Datele tale personale le folosim doar cu acordul tău.",
+    body: "Nu vindem produse: îți spunem ce ne place și de ce; prețul și comanda sunt pe site-ul doTERRA, de unde le cumperi. Butoanele către doTERRA sunt linkuri de recomandare și scrie asta lângă fiecare. Datele tale personale le folosim doar cu acordul tău.",
   },
 ];
 

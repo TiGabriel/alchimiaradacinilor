@@ -14,11 +14,14 @@ type DoterraButtonProps = {
   className?: string;
   /** Short "link de recomandare" note with a link to the explanation. */
   note?: boolean;
+  /** On a dark background. */
+  inverse?: boolean;
 };
 
 /**
- * "Cumpără de pe doTERRA ↗": opens the product on doTERRA in a new tab, through our click
- * counter. Without a referral link it shows "Link în curând" instead (no dead button).
+ * "Vezi prețul pe doTERRA ↗": the site shows no prices, so this is where a visitor finds the
+ * price. Opens the product on doTERRA in a new tab, through our click counter. Without a
+ * referral link it shows "Link indisponibil momentan" instead (no dead button).
  * No hooks: works in server and client components.
  */
 export function DoterraButton({
@@ -28,18 +31,22 @@ export function DoterraButton({
   block,
   className,
   note,
+  inverse,
 }: DoterraButtonProps) {
   if (!product.hasDoterraLink)
     return (
       <p
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-full border border-dashed border-line-strong px-4 text-sm font-semibold text-ink-muted",
-          size === "lg" ? "h-13" : size === "sm" ? "h-9" : "h-11",
+          "inline-flex items-center justify-center gap-2 rounded-full border border-dashed px-4 text-center text-sm leading-tight font-semibold",
+          inverse
+            ? "border-ink-inverse/40 text-ink-inverse/80"
+            : "border-line-strong text-ink-muted",
+          size === "lg" ? "h-13" : size === "sm" ? "min-h-9 py-1.5" : "h-11",
           block && "w-full",
           className,
         )}
       >
-        <Clock aria-hidden className="size-4" /> Link în curând
+        <Clock aria-hidden className="size-4 shrink-0" /> Link indisponibil momentan
       </p>
     );
 
@@ -47,6 +54,7 @@ export function DoterraButton({
     <div className={cn("flex flex-col gap-1.5", block && "w-full", className)}>
       <Button
         asChild
+        variant={inverse ? "subtle" : "primary"}
         size={size}
         block={block}
         // Narrow cards (two per row on phones): the small button may wrap onto two lines.
@@ -56,8 +64,8 @@ export function DoterraButton({
             : undefined
         }
       >
-        <a href={outboundHref(product, source)} target="_blank" rel="sponsored noopener">
-          Cumpără de pe doTERRA <ArrowUpRight aria-hidden />
+        <a href={outboundHref(product, source)} target="_blank" rel="sponsored nofollow noopener">
+          Vezi prețul pe doTERRA <ArrowUpRight aria-hidden />
           <span className="sr-only"> (se deschide într-o filă nouă)</span>
         </a>
       </Button>

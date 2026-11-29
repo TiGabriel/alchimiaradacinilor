@@ -43,8 +43,8 @@ export function LinkCheck({
   if (!referralUrl)
     return (
       <p className="text-sm text-ink-muted">
-        Produsul nu are încă link doTERRA, așa că pe site apare „Link în curând”. Lipește linkul de
-        recomandare în câmpul de mai jos și salvează.
+        Produsul nu are încă link doTERRA, așa că pe site apare „Link indisponibil momentan”.
+        Lipește linkul de recomandare în câmpul de mai jos și salvează.
       </p>
     );
 

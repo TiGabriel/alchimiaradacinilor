@@ -38,7 +38,6 @@ async function productInput(overrides: Record<string, unknown> = {}) {
     description: "O notă florală moale, potrivită ritualurilor de seară și momentelor calme.",
     usageInfo: "",
     safetyInfo: "",
-    price: "59,90",
     needs: [],
     aromas: [],
     tagIds: [],
@@ -96,7 +95,7 @@ describe("doTERRA links in the admin", () => {
     expect(await db.product.count()).toBe(0);
   });
 
-  it("saves a new link as untested and dates the price", async () => {
+  it("saves a new link as untested", async () => {
     const actor = await admin();
     const { id } = await saveProduct(
       actor,
@@ -109,26 +108,20 @@ describe("doTERRA links in the admin", () => {
       linkStatus: "UNCHECKED",
       linkCheckedAt: null,
     });
-    expect(saved.priceCheckedAt).toBeInstanceOf(Date);
+    // Prices are not edited any more: saving leaves the stored price and its date alone.
+    expect(saved).toMatchObject({ price: 0, priceCheckedAt: null });
 
-    // An unchanged price keeps its date unless the admin confirms it was checked again.
+    // An unchanged link keeps its test result.
     const checkedAt = new Date("2026-01-01T10:00:00Z");
     await db.product.update({
       where: { id },
-      data: { priceCheckedAt: checkedAt, linkStatus: "OK", linkCheckedAt: checkedAt },
+      data: { price: 5990, linkStatus: "OK", linkCheckedAt: checkedAt },
     });
     await saveProduct(actor, await productInput({ referralUrl: LINK }), id);
     const kept = await db.product.findUniqueOrThrow({ where: { id } });
-    expect(kept.priceCheckedAt).toEqual(checkedAt);
-    expect(kept.linkStatus).toBe("OK");
-    expect(kept.doterraItemNumber).toBeNull();
+    expect(kept).toMatchObject({ price: 5990, linkStatus: "OK", doterraItemNumber: null });
 
-    await saveProduct(actor, await productInput({ referralUrl: LINK, priceChecked: true }), id);
-    expect((await db.product.findUniqueOrThrow({ where: { id } })).priceCheckedAt).not.toEqual(
-      checkedAt,
-    );
-
-    // A different link has to be tested again; an empty one means "Link în curând".
+    // A different link has to be tested again; an empty one means "Link indisponibil momentan".
     await saveProduct(actor, await productInput({ referralUrl: `${LINK}&x=1` }), id);
     expect(await db.product.findUniqueOrThrow({ where: { id } })).toMatchObject({
       linkStatus: "UNCHECKED",

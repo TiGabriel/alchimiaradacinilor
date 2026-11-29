@@ -21,7 +21,6 @@ import { SmartImage } from "@/components/media/smart-image";
 import { Spinner } from "@/components/ui/spinner";
 import { FocusOrigin, useReturnFocus } from "@/components/ui/use-return-focus";
 import type { ProductType } from "@/generated/prisma/enums";
-import { formatMoney } from "@/lib/money";
 import { pluralRo } from "@/lib/plural";
 import { cn } from "@/lib/utils";
 import type { SearchApiHit, SearchApiResponse } from "@/services/search/api-types";
@@ -248,7 +247,6 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
         .map((o) => {
           index++;
           if (o.kind !== "hit") return null;
-          const price = typeof o.hit.meta?.price === "number" ? o.hit.meta.price : null;
           return renderOption(
             o,
             index,
@@ -260,9 +258,6 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
                   <span className="truncate text-sm text-ink-muted">{o.hit.subtitle}</span>
                 ) : null}
               </span>
-              {price != null ? (
-                <span className="shrink-0 text-sm font-semibold">{formatMoney(price)}</span>
-              ) : null}
             </>,
           );
         }),

@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ProductImage } from "@/components/media/product-image";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Price } from "@/components/ui/price";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { productHref, type ProductCardData } from "@/services/catalog/product-types";
 
@@ -41,10 +40,6 @@ export function QuickView({ product, open, onOpenChange }: QuickViewProps) {
             {product.rating != null ? (
               <RatingStars value={product.rating} count={product.reviewCount} showValue />
             ) : null}
-            <div className="flex flex-col gap-0.5">
-              <Price price={product.price} size="lg" />
-              <span className="text-xs text-ink-muted">Preț pe site-ul doTERRA</span>
-            </div>
             <DialogDescription>{product.shortDescription}</DialogDescription>
             <div className="mt-auto flex flex-col gap-3 pt-2">
               <DoterraButton product={product} source="previzualizare" block note />

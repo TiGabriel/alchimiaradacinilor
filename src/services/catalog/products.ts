@@ -23,7 +23,6 @@ const cardSelect = {
   name: true,
   shortDescription: true,
   productType: true,
-  price: true,
   referralUrl: true,
   rating: true,
   reviewCount: true,
@@ -52,7 +51,6 @@ function toCard(p: CardRow): ProductCardData {
     shortDescription: p.shortDescription,
     brandName: p.brand?.name ?? null,
     productType: p.productType,
-    price: p.price,
     hasDoterraLink: p.referralUrl !== null,
     rating: p.rating,
     reviewCount: p.reviewCount,
@@ -119,7 +117,6 @@ async function loadListingRows(categoryIds: string[] | null): Promise<ListingRow
     where: { active: true, ...(categoryIds ? { categoryId: { in: categoryIds } } : {}) },
     select: {
       id: true,
-      price: true,
       rating: true,
       reviewCount: true,
       featured: true,
@@ -134,7 +131,6 @@ async function loadListingRows(categoryIds: string[] | null): Promise<ListingRow
   });
   return rows.map((r) => ({
     id: r.id,
-    price: r.price,
     rating: r.rating,
     reviewCount: r.reviewCount,
     featured: r.featured,

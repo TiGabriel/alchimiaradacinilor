@@ -38,7 +38,7 @@ async function target(request: NextRequest, slug: string, count: boolean) {
   return redirect(resolved.url);
 }
 
-/** Counts a click on "Cumpără de pe doTERRA" (no personal data, no cookie), then redirects. */
+/** Counts a click on "Vezi prețul pe doTERRA" (no personal data, no cookie), then redirects. */
 export async function GET(request: NextRequest, ctx: RouteContext<"/spre-doterra/[slug]">) {
   return target(request, (await ctx.params).slug, true);
 }

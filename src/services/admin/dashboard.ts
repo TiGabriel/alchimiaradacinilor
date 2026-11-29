@@ -8,9 +8,10 @@ import { fillDays, percentChange, rate, shopDay } from "./metrics";
 
 const DAYS = 30;
 
-/** Where a "Cumpără de pe doTERRA" button was clicked (see services/affiliate/links). */
+/** Where a "Vezi prețul pe doTERRA" button was clicked (see services/affiliate/links). */
 const sourceLabels: Record<string, string> = {
   produs: "Pagina produsului",
+  lista: "Carduri de produs",
   acasa: "Prima pagină",
   previzualizare: "Previzualizare rapidă",
   quiz: "Rezultatul quizului",
@@ -147,7 +148,7 @@ export async function getDashboard(actor: Actor) {
         label: sourceLabels[c.source] ?? c.source,
         value: c._sum.count ?? 0,
       })),
-      /** Active products still showing "Link în curând"; null when the role may not see the catalog. */
+      /** Active products still showing "Link indisponibil momentan"; null when the role may not see the catalog. */
       withoutLink,
     },
     /** All-time figures; null where the role may not see that area. */

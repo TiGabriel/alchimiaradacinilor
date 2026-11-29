@@ -113,7 +113,7 @@ async function seedQuiz(ids: {
       const answerData = {
         text: answer.text,
         position: answerPosition,
-        maxPrice: answer.maxPrice ?? null,
+        maxPrice: null,
       };
       const a = await db.quizAnswer.upsert({
         where: { questionId_key: { questionId: row.id, key: answer.key } },

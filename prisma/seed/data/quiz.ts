@@ -14,7 +14,6 @@ export type SeedAnswer = {
   aromas?: W;
   tags?: W;
   productTypes?: Array<[ProductType, number]>;
-  maxPrice?: number;
 };
 
 export type SeedQuestion = {
@@ -159,16 +158,22 @@ export const quizQuestions: SeedQuestion[] = [
     ],
   },
   {
-    key: "buget",
-    text: "Ce buget ai în minte?",
+    key: "cate-produse",
+    text: "Cu câte produse vrei să începi?",
     type: "SINGLE_CHOICE",
     required: true,
     answers: [
-      { key: "sub-60", text: "Până în 60 lei", maxPrice: 6000 },
-      { key: "60-150", text: "Între 60 și 150 lei", maxPrice: 15000 },
       {
-        key: "peste-150",
-        text: "Peste 150 lei",
+        key: "1-2-produse",
+        text: "Vreau să încep cu 1–2 produse",
+        productTypes: [
+          ["INDIVIDUAL_OIL", 1],
+          ["BLEND", 1],
+        ],
+      },
+      {
+        key: "set-complet",
+        text: "Vreau un set mai complet",
         productTypes: [
           ["KIT", 1],
           ["DIFFUSER", 1],

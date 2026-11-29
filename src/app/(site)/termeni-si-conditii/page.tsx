@@ -98,9 +98,9 @@ export default async function TermsPage() {
           title: "Prețuri",
           body: (
             <p>
-              Prețurile sunt afișate în lei (RON) cu titlu informativ și sunt cele de pe site-ul
-              doTERRA. Prețul valabil este cel afișat de doTERRA în momentul comenzii.{" "}
-              <ToComplete>condiții privind erorile de afișare</ToComplete>
+              Site-ul nu afișează prețuri. Prețul unui produs îl vezi pe site-ul doTERRA, prin
+              butonul „Vezi prețul pe doTERRA”, iar prețul valabil este cel afișat de doTERRA în
+              momentul comenzii.
             </p>
           ),
         },

@@ -12,7 +12,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Markdown } from "@/components/ui/markdown";
-import { Price } from "@/components/ui/price";
 import { RatingStars, reviewCountLabel } from "@/components/ui/rating-stars";
 import { DoterraButton } from "@/features/catalog/doterra-button";
 import { ProductBadges } from "@/features/catalog/product-badges";
@@ -40,13 +39,6 @@ import { pageMetadata } from "@/services/seo";
 import { getSetting } from "@/services/settings";
 
 type Props = PageProps<"/produs/[slug]">;
-
-const checkedDate = new Intl.DateTimeFormat("ro-RO", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Europe/Bucharest",
-});
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params;
@@ -234,20 +226,6 @@ export default async function ProductPage(props: Props) {
               : "Nicio recenzie încă"}
           </a>
           <p className="text-lg text-ink-muted">{product.shortDescription}</p>
-          <div className="flex flex-col gap-1">
-            <Price price={product.price} size="xl" />
-            <span className="text-sm text-ink-muted">
-              Preț pe site-ul doTERRA
-              {product.priceCheckedAt ? (
-                <>
-                  , verificat pe{" "}
-                  <time dateTime={product.priceCheckedAt.toISOString()}>
-                    {checkedDate.format(product.priceCheckedAt)}
-                  </time>
-                </>
-              ) : null}
-            </span>
-          </div>
 
           <div className="flex flex-col gap-2">
             <DoterraButton product={product} source="produs" size="lg" block />
@@ -255,7 +233,7 @@ export default async function ProductPage(props: Props) {
             <p className="text-center text-xs text-ink-muted">
               {product.hasDoterraLink
                 ? affiliate.disclosureShort
-                : "Nu vindem produse: îl cumperi direct de pe site-ul oficial doTERRA. Linkul către produs va fi disponibil în curând."}{" "}
+                : "Nu vindem produse: prețul și comanda sunt pe site-ul oficial doTERRA. Linkul către acest produs nu este disponibil momentan."}{" "}
               <Link href="/cum-cumpar" className="underline underline-offset-2 hover:text-ink">
                 Cum cumpăr
               </Link>

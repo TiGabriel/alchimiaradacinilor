@@ -5,7 +5,7 @@ import { Sprig } from "@/components/botanical";
 import { ProductImage } from "@/components/media/product-image";
 import { Parallax, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Button } from "@/components/ui/button";
-import { Price } from "@/components/ui/price";
+import { DoterraButton } from "@/features/catalog/doterra-button";
 import { productHref, type ProductCardData } from "@/services/catalog/product-types";
 import type { Essential } from "@/services/home/select";
 
@@ -78,15 +78,19 @@ export function EssentialsSection({ items }: { items: Array<Essential<ProductCar
                     </Link>
                   </h3>
                   <p className="text-sm text-ink-inverse/75 md:text-base">{note}</p>
-                  <Price price={product.price} size="sm" tone="inverse" className="sm:hidden" />
-                </div>
-                <div className="hidden items-center gap-4 sm:flex">
-                  <Price price={product.price} size="sm" tone="inverse" />
-                  <ArrowRight
-                    aria-hidden
-                    className="size-5 text-ink-inverse/60 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                  {/* Above the row's full-size link overlay, so it stays clickable. */}
+                  <DoterraButton
+                    product={product}
+                    source="acasa"
+                    size="sm"
+                    inverse
+                    className="relative z-10 mt-1 w-fit"
                   />
                 </div>
+                <ArrowRight
+                  aria-hidden
+                  className="hidden size-5 text-ink-inverse/60 transition-transform group-hover:translate-x-1 motion-reduce:transition-none sm:block"
+                />
               </article>
             </StaggerItem>
           ))}

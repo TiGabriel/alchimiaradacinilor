@@ -80,10 +80,10 @@ export default async function PrivacyPolicyPage() {
                 </ToComplete>
               </li>
               <li>
-                <strong>Clicuri spre doTERRA:</strong> numărăm de câte ori este apăsat butonul
-                „Cumpără de pe doTERRA” pentru fiecare produs, pe zile. Nu salvăm cine a apăsat și
-                nu folosim cookie-uri pentru asta. Adresa IP este ținută doar câteva minute, în
-                memoria serverului, ca să limităm apăsările automate repetate.
+                <strong>Clicuri spre doTERRA:</strong> numărăm de câte ori este apăsat butonul „Vezi
+                prețul pe doTERRA” pentru fiecare produs, pe zile. Nu salvăm cine a apăsat și nu
+                folosim cookie-uri pentru asta. Adresa IP este ținută doar câteva minute, în memoria
+                serverului, ca să limităm apăsările automate repetate.
               </li>
             </ul>
           ),

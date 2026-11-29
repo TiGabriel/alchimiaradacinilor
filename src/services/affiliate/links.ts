@@ -1,8 +1,9 @@
 /** doTERRA outbound links — pure and unit-tested (no I/O; client components import it). */
 
-/** Pages a "Cumpără de pe doTERRA" button can sit on (`?sursa=` of the counter route). */
+/** Pages a "Vezi prețul pe doTERRA" button can sit on (`?sursa=` of the counter route). */
 export const OUTBOUND_SOURCES = [
   "produs",
+  "lista",
   "acasa",
   "previzualizare",
   "quiz",

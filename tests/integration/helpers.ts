@@ -17,7 +17,9 @@ export async function makeUser(overrides: Partial<Record<string, string>> = {}) 
   return registerUser(input, meta);
 }
 
-export async function makeProduct(overrides: { slug?: string; price?: number } = {}) {
+export async function makeProduct(
+  overrides: { slug?: string; productType?: "INDIVIDUAL_OIL" | "BLEND" | "KIT" } = {},
+) {
   const category = await db.category.upsert({
     where: { slug: "test" },
     create: { slug: "test", name: "Test" },
@@ -30,10 +32,9 @@ export async function makeProduct(overrides: { slug?: string; price?: number } =
       sku: slug.toUpperCase(),
       name: `Produs ${slug}`,
       categoryId: category.id,
-      productType: "INDIVIDUAL_OIL",
+      productType: overrides.productType ?? "INDIVIDUAL_OIL",
       shortDescription: "x",
       description: "x",
-      price: overrides.price ?? 4900,
     },
   });
 }

@@ -13,7 +13,6 @@ type LoadedProduct = {
   description: string;
   usageInfo: string | null;
   safetyInfo: string | null;
-  price: number;
   referralUrl: string | null;
   doterraItemNumber: string | null;
   featured: boolean;
@@ -28,9 +27,6 @@ type LoadedProduct = {
   kitItems: Array<{ componentId: string; quantity: number }>;
 };
 
-/** Bani → "59,90" for editing. */
-const lei = (v: number) => (v / 100).toFixed(2).replace(".", ",");
-
 export function emptyProductForm(): ProductFormState {
   return {
     name: "",
@@ -43,8 +39,6 @@ export function emptyProductForm(): ProductFormState {
     description: "",
     usageInfo: "",
     safetyInfo: "",
-    price: "",
-    priceChecked: false,
     referralUrl: "",
     doterraItemNumber: "",
     featured: false,
@@ -76,8 +70,6 @@ export function productToForm(p: LoadedProduct): ProductFormState {
     description: p.description,
     usageInfo: p.usageInfo ?? "",
     safetyInfo: p.safetyInfo ?? "",
-    price: lei(p.price),
-    priceChecked: false,
     referralUrl: p.referralUrl ?? "",
     doterraItemNumber: p.doterraItemNumber ?? "",
     featured: p.featured,

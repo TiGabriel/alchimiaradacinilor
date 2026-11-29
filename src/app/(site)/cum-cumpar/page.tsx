@@ -22,7 +22,7 @@ const steps = [
   },
   {
     title: "Mergi pe site-ul doTERRA",
-    body: "Butonul „Cumpără de pe doTERRA” deschide, într-o filă nouă, produsul pe site-ul oficial doTERRA. Este un link de recomandare (vezi mai jos). Dacă un produs arată „Link în curând”, îl găsești deocamdată căutându-l direct pe site-ul doTERRA.",
+    body: "Butonul „Vezi prețul pe doTERRA” deschide, într-o filă nouă, produsul pe site-ul oficial doTERRA. Este un link de recomandare (vezi mai jos). Dacă un produs arată „Link indisponibil momentan”, îl găsești deocamdată căutându-l direct pe site-ul doTERRA.",
   },
   {
     title: "Comanzi de acolo",

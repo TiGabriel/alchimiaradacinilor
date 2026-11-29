@@ -18,7 +18,7 @@ export async function saveSettingAction(key: string, value: unknown) {
     },
     "Setările au fost salvate.",
   );
-  // Settings shape the whole storefront (header, footer, prices, metadata).
+  // Settings shape the whole site (header, footer, metadata).
   if (result.ok) revalidatePath("/", "layout");
   return result;
 }

@@ -82,7 +82,8 @@ export async function saveQuizAnswer(actor: Actor, questionId: string, raw: unkn
   assertCan(actor, "content:edit");
   const data = quizAnswerSchema.parse(raw);
   return db.$transaction(async (tx) => {
-    const base = { text: data.text, position: data.position, maxPrice: data.maxPrice };
+    // Answers no longer carry amounts; clearing the old column keeps it from resurfacing.
+    const base = { text: data.text, position: data.position, maxPrice: null };
     let answerId = id;
     if (answerId) {
       await tx.quizAnswer.update({ where: { id: answerId, questionId }, data: base });
@@ -148,11 +149,9 @@ export async function adminPreviewQuiz(actor: Actor, answerIds: string[]) {
   const { criteria, recommendations } = await previewQuiz(answerIds);
   return {
     signals: criteria.signals,
-    budget: criteria.maxPrice ?? null,
     results: recommendations.map((r) => ({
       id: r.product.id,
       name: r.product.name,
-      price: r.product.price,
       score: Math.round(r.score * 100) / 100,
       explanation: r.explanation,
     })),

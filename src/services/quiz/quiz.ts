@@ -78,7 +78,6 @@ export function toAnswerConfig(a: LoadedAnswer): AnswerConfig {
   return {
     id: a.id,
     text: a.text,
-    maxPrice: a.maxPrice,
     needs: a.needs.map((n) => ({ key: n.need.slug, label: n.need.name, weight: n.weight })),
     aromas: a.aromaProfiles.map((n) => ({
       key: n.aromaProfile.slug,

@@ -18,11 +18,7 @@ export type ProductDetail = {
   description: string;
   usageInfo: string | null;
   safetyInfo: string | null;
-  /** Price on the doTERRA site, minor units (bani). */
-  price: number;
-  /** When the admin last confirmed the price on the doTERRA site. */
-  priceCheckedAt: Date | null;
-  /** A referral link is set: show "Cumpără de pe doTERRA" (the link itself stays on the server). */
+  /** A referral link is set: show "Vezi prețul pe doTERRA" (the link itself stays on the server). */
   hasDoterraLink: boolean;
   rating: number | null;
   reviewCount: number;
@@ -92,8 +88,6 @@ export const getProductBySlug = cache(async (slug: string): Promise<ProductDetai
     description: p.description,
     usageInfo: p.usageInfo,
     safetyInfo: p.safetyInfo,
-    price: p.price,
-    priceCheckedAt: p.priceCheckedAt,
     hasDoterraLink: p.referralUrl !== null,
     rating: p.rating,
     reviewCount: p.reviewCount,

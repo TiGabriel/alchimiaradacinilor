@@ -310,19 +310,12 @@ export function ProductForm({
         </div>
       </AdminCard>
 
-      <AdminCard title="Preț și link doTERRA">
+      <AdminCard title="Link doTERRA">
+        <p className="-mt-2 text-sm text-ink-muted">
+          Site-ul nu afișează prețuri: vizitatorii văd prețul pe doTERRA, prin butonul „Vezi prețul
+          pe doTERRA”.
+        </p>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field
-            id={fid("price")}
-            label="Preț pe site-ul doTERRA (lei)"
-            required
-            error={errors.price}
-            hint="Exact prețul afișat de doTERRA, fără adaos. Ex.: 59,90"
-          >
-            {(p) => (
-              <Input {...p} inputMode="decimal" value={values.price} onChange={text("price")} />
-            )}
-          </Field>
           <Field
             id={fid("itemNumber")}
             label="Cod produs doTERRA"
@@ -342,7 +335,7 @@ export function ProductForm({
             id={fid("referralUrl")}
             label="Link de recomandare doTERRA"
             error={errors.referralUrl}
-            hint="Linkul complet, copiat din contul tău doTERRA (începe cu https://). Gol = „Link în curând” pe site."
+            hint="Linkul complet, copiat din contul tău doTERRA (începe cu https://). Gol = „Link indisponibil momentan” pe site."
             className="sm:col-span-3"
           >
             {(p) => (
@@ -357,14 +350,6 @@ export function ProductForm({
             )}
           </Field>
         </div>
-        {productId ? (
-          <Checkbox
-            id={fid("priceChecked")}
-            checked={values.priceChecked ?? false}
-            onCheckedChange={(v) => set("priceChecked", v === true)}
-            label="Am verificat azi prețul pe doTERRA (actualizează data afișată pe site)"
-          />
-        ) : null}
       </AdminCard>
 
       {typeFields.length ? (

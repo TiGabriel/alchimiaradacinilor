@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { ProductType, QuizQuestionType } from "@/generated/prisma/enums";
 
-import { optionalMoneySchema, optionalText } from "./common";
+import { optionalText } from "./common";
 
 const weight = z.coerce
   .number()
@@ -27,8 +27,6 @@ const unique = <T extends { id: string }>(list: T[]) =>
 export const quizAnswerSchema = z.object({
   text: z.string().trim().min(1, "Scrie răspunsul.").max(120),
   position,
-  /** Budget ceiling in lei (products above it get the budget penalty). */
-  maxPrice: optionalMoneySchema,
   needs: z
     .array(z.object({ id: z.uuid(), weight }))
     .max(10)

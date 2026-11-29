@@ -626,7 +626,6 @@ const weightLabels: Record<keyof SettingValue<"recommendation">, string> = {
   aroma: "Profil aromatic",
   tag: "Etichetă",
   productType: "Tip produs",
-  budgetPenalty: "Penalizare peste buget (puncte)",
   needSelection: "Greutatea unei nevoi alese pe /descopera",
   wishlistAffinity: "Afinitate: produse salvate",
   routineAffinity: "Afinitate: ritualuri salvate",

@@ -14,7 +14,8 @@ const IMG_BASE = process.env.IMG_BASE?.replace(/\/$/, "");
 const MODE = IMG_BASE ? "brevo" : "preview";
 // Hosted file names differ from ours when the host renames uploads (Brevo does).
 const hostedFile = path.join(here, "brevo-urls.json");
-const hosted = IMG_BASE && existsSync(hostedFile) ? JSON.parse(readFileSync(hostedFile, "utf8")) : {};
+const hosted =
+  IMG_BASE && existsSync(hostedFile) ? JSON.parse(readFileSync(hostedFile, "utf8")) : {};
 const img = (name) => (IMG_BASE ? `${IMG_BASE}/${hosted[name] ?? name}` : `../images/${name}`);
 
 const c = {
@@ -212,16 +213,56 @@ Nu mai vrei să le primești? <a href="${T.unsubscribe}" style="color:${c.muted}
 
 // Slugs must match the products on the live site (/produs/<slug>).
 const P = {
-  cinnamon: { slug: "cinnamon", name: "Scorțișoară", note: "Caldă și condimentată — aroma serilor de toamnă." },
-  wildOrange: { slug: "wild-orange", name: "Portocală Sălbatică", note: "Dulce și însorită — o aromă care încălzește casa." },
-  lavender: { slug: "lavender", name: "Levănțică", note: "Florală și rotundă — aroma serilor liniștite." },
-  lemon: { slug: "lemon", name: "Lămâie", note: "Citrică și luminoasă, pentru dimineți proaspete." },
-  peppermint: { slug: "peppermint", name: "Mentă", note: "Mentolată și clară, pentru pauzele din mijlocul zilei." },
-  abode: { slug: "abode", name: "abōde™", note: "Lămâie verde, eucalipt și lavandină — prospețime pentru fiecare zi." },
-  airX: { slug: "air-x", name: "Air-X™", note: "Citrice, note lemnoase și ușor erbacee — o aromă intensă." },
-  lumo: { slug: "difuzor-lumo", name: "Difuzor Lumo™", note: "Bază din lemn de arțar și șapte culori de lumină; 2 sau 5 ore de difuzare continuă ori 10 ore intermitent." },
-  roam: { slug: "difuzor-roam", name: "Difuzor Roam™", note: "Portabil, din piatră naturală, cu baterie reîncărcabilă — pentru încăperi de până la 25 m²." },
-  rollOn: { slug: "sticlute-roll-on", name: "Sticluțe roll-on, 6 buc.", note: "Sticlă chihlimbarie de 10 ml, cu bilă din oțel — pentru amestecurile tale." },
+  cinnamon: {
+    slug: "cinnamon",
+    name: "Scorțișoară",
+    note: "Caldă și condimentată — aroma serilor de toamnă.",
+  },
+  wildOrange: {
+    slug: "wild-orange",
+    name: "Portocală Sălbatică",
+    note: "Dulce și însorită — o aromă care încălzește casa.",
+  },
+  lavender: {
+    slug: "lavender",
+    name: "Levănțică",
+    note: "Florală și rotundă — aroma serilor liniștite.",
+  },
+  lemon: {
+    slug: "lemon",
+    name: "Lămâie",
+    note: "Citrică și luminoasă, pentru dimineți proaspete.",
+  },
+  peppermint: {
+    slug: "peppermint",
+    name: "Mentă",
+    note: "Mentolată și clară, pentru pauzele din mijlocul zilei.",
+  },
+  abode: {
+    slug: "abode",
+    name: "abōde™",
+    note: "Lămâie verde, eucalipt și lavandină — prospețime pentru fiecare zi.",
+  },
+  airX: {
+    slug: "air-x",
+    name: "Air-X™",
+    note: "Citrice, note lemnoase și ușor erbacee — o aromă intensă.",
+  },
+  lumo: {
+    slug: "difuzor-lumo",
+    name: "Difuzor Lumo™",
+    note: "Bază din lemn de arțar și șapte culori de lumină; 2 sau 5 ore de difuzare continuă ori 10 ore intermitent.",
+  },
+  roam: {
+    slug: "difuzor-roam",
+    name: "Difuzor Roam™",
+    note: "Portabil, din piatră naturală, cu baterie reîncărcabilă — pentru încăperi de până la 25 m².",
+  },
+  rollOn: {
+    slug: "sticlute-roll-on",
+    name: "Sticluțe roll-on, 6 buc.",
+    note: "Sticlă chihlimbarie de 10 ml, cu bilă din oțel — pentru amestecurile tale.",
+  },
 };
 
 const newsletters = [
@@ -263,7 +304,8 @@ ${button("Fă quiz-ul aromatic", link("/quiz", k))}`,
     file: "02-cele-5-esentiale",
     campaign: "cele-5-esentiale",
     subject: "Cinci arome cu care să începi",
-    preheader: "Levănțică, lămâie, mentă, portocală sălbatică și un amestec pentru toată casa. Plus un quiz de un minut.",
+    preheader:
+      "Levănțică, lămâie, mentă, portocală sălbatică și un amestec pentru toată casa. Plus un quiz de un minut.",
     edition: "Ghid pentru început",
     body: (k) => `
 ${hero({
@@ -290,7 +332,8 @@ ${productRow(P.rollOn, k)}`)}`,
     file: "03-difuzoare-colt-linistit",
     campaign: "difuzoare",
     subject: "Un colț liniștit, cu lumină și aromă",
-    preheader: "Două difuzoare, două feluri de a fi acasă — și două rețete simple pentru dimineață și seară.",
+    preheader:
+      "Două difuzoare, două feluri de a fi acasă — și două rețete simple pentru dimineață și seară.",
     edition: "Pentru casă",
     body: (k) => `
 ${hero({
@@ -324,6 +367,8 @@ for (const n of newsletters) {
 }
 writeFileSync(
   path.join(outDir, "subiecte.txt"),
-  newsletters.map((n) => `${n.file}\n  Subiect: ${n.subject}\n  Preheader: ${n.preheader}\n`).join("\n"),
+  newsletters
+    .map((n) => `${n.file}\n  Subiect: ${n.subject}\n  Preheader: ${n.preheader}\n`)
+    .join("\n"),
 );
 console.log(`${newsletters.length} newsletters → ${outDir}`);

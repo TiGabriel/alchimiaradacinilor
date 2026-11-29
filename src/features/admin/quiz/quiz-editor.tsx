@@ -10,7 +10,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Field, Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import type { ProductType } from "@/generated/prisma/enums";
-import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { productTypeLabels } from "@/validation/product";
 
@@ -31,7 +30,6 @@ export type EditorAnswer = {
   id: string;
   text: string;
   position: number;
-  maxPrice: number | null;
   uses: number;
   needs: Weighted[];
   aromas: Weighted[];
@@ -228,7 +226,6 @@ function AnswerDialog({
   const [v, setV] = useState({
     text: answer?.text ?? "",
     position: String(answer?.position ?? nextPosition),
-    maxPrice: answer?.maxPrice != null ? String(answer.maxPrice / 100) : "",
     needs: answer?.needs ?? [],
     aromas: answer?.aromas ?? [],
     tags: answer?.tags ?? [],
@@ -258,7 +255,7 @@ function AnswerDialog({
         );
       }}
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_6rem_8rem]">
+      <div className="grid gap-4 sm:grid-cols-[1fr_6rem]">
         <Field id={`${uid}-t`} label="Răspuns" required error={errors.text}>
           {(p) => (
             <Input {...p} value={v.text} onChange={(e) => setV({ ...v, text: e.target.value })} />
@@ -271,16 +268,6 @@ function AnswerDialog({
               inputMode="numeric"
               value={v.position}
               onChange={(e) => setV({ ...v, position: e.target.value })}
-            />
-          )}
-        </Field>
-        <Field id={`${uid}-m`} label="Buget max. (lei)" error={errors.maxPrice}>
-          {(p) => (
-            <Input
-              {...p}
-              inputMode="decimal"
-              value={v.maxPrice}
-              onChange={(e) => setV({ ...v, maxPrice: e.target.value })}
             />
           )}
         </Field>
@@ -338,8 +325,7 @@ function AnswerDialog({
 
 type PreviewResult = {
   signals: Array<{ kind: string; label: string; weight: number }>;
-  budget: number | null;
-  results: Array<{ id: string; name: string; price: number; score: number; explanation: string }>;
+  results: Array<{ id: string; name: string; score: number; explanation: string }>;
 };
 
 function QuizPreview({ questions }: { questions: EditorQuestion[] }) {
@@ -409,7 +395,6 @@ function QuizPreview({ questions }: { questions: EditorQuestion[] }) {
                   .map((s) => `${s.label} ${s.weight > 0 ? "+" : ""}${s.weight}`)
                   .join(" · ")
               : "niciunul"}
-            {result.budget != null ? ` · buget ${formatMoney(result.budget)}` : ""}
           </p>
           {result.results.length ? (
             <ol className="flex flex-col gap-2 text-sm">
@@ -418,7 +403,7 @@ function QuizPreview({ questions }: { questions: EditorQuestion[] }) {
                   <span className="flex justify-between gap-3 font-semibold">
                     {i + 1}. {r.name}
                     <span className="text-ink-muted tabular-nums">
-                      scor {r.score.toString().replace(".", ",")} · {formatMoney(r.price)}
+                      scor {r.score.toString().replace(".", ",")}
                     </span>
                   </span>
                   <span className="text-ink-muted">{r.explanation}</span>
@@ -460,7 +445,6 @@ export function QuizEditor({
       ...a.productTypes.map(
         (p) => `${productTypeLabels[p.type]} ${p.weight > 0 ? "+" : ""}${p.weight}`,
       ),
-      ...(a.maxPrice != null ? [`buget ≤ ${formatMoney(a.maxPrice)}`] : []),
     ].join(" · ") || "fără efect";
 
   return (

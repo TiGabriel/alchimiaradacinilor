@@ -97,22 +97,24 @@ export default function FaqPage() {
         },
         {
           q: "Ce preț au produsele?",
-          text: "Prețul afișat la fiecare produs este cel de pe site-ul doTERRA. Comanda, plata, livrarea și retururile se fac pe site-ul doTERRA.",
+          text: "Nu afișăm prețuri pe site, ca să nu vezi niciodată un preț diferit de cel real. Prețul îl găsești pe site-ul doTERRA, prin butonul „Vezi prețul pe doTERRA”. Comanda, plata, livrarea și retururile se fac tot acolo.",
           a: (
             <p>
-              Prețul afișat la fiecare produs este cel de pe site-ul doTERRA. Comanda, plata,
-              livrarea și eventualele retururi se fac pe site-ul doTERRA, după condițiile lor.
+              Nu afișăm prețuri pe site, ca să nu vezi niciodată un preț diferit de cel real. Prețul
+              îl găsești pe site-ul doTERRA, prin butonul „Vezi prețul pe doTERRA” de la fiecare
+              produs. Comanda, plata, livrarea și eventualele retururi se fac tot acolo, după
+              condițiile lor.
             </p>
           ),
         },
         {
           q: "Plătesc mai mult dacă folosesc linkurile voastre?",
-          text: "Nu. Butoanele „Cumpără de pe doTERRA” sunt linkuri de recomandare: noi primim o recompensă de la doTERRA, iar prețul pentru tine rămâne același.",
+          text: "Nu. Butoanele „Vezi prețul pe doTERRA” sunt linkuri de recomandare: noi primim o recompensă de la doTERRA, iar prețul pentru tine rămâne același.",
           a: (
             <p>
-              Nu. Butoanele „Cumpără de pe doTERRA” sunt linkuri de recomandare: dacă un produs este
-              cumpărat prin ele, primim o recompensă de la doTERRA, iar prețul pentru tine rămâne
-              același. Detalii în{" "}
+              Nu. Butoanele „Vezi prețul pe doTERRA” sunt linkuri de recomandare: dacă un produs
+              este cumpărat prin ele, primim o recompensă de la doTERRA, iar prețul pentru tine
+              rămâne același. Detalii în{" "}
               <Link href="/transparenta-afiliere" className={link}>
                 Transparență afiliere
               </Link>
@@ -121,7 +123,7 @@ export default function FaqPage() {
           ),
         },
         {
-          q: "Ce înseamnă „Link în curând”?",
+          q: "Ce înseamnă „Link indisponibil momentan”?",
           text: "Încă nu am adăugat linkul către acel produs pe site-ul doTERRA. Până atunci îl găsești căutându-l direct pe site-ul doTERRA.",
           a: (
             <p>

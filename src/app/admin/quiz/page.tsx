@@ -21,7 +21,6 @@ export default async function QuizAdminPage() {
       id: a.id,
       text: a.text,
       position: a.position,
-      maxPrice: a.maxPrice,
       uses: a.uses,
       needs: a.needs.map((n) => ({ id: n.needId, weight: n.weight })),
       aromas: a.aromaProfiles.map((n) => ({ id: n.aromaProfileId, weight: n.weight })),

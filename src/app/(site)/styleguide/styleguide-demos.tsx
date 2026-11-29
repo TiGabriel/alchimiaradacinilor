@@ -54,7 +54,6 @@ import {
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Field, Input, Textarea } from "@/components/ui/input";
-import { Price } from "@/components/ui/price";
 import { RadioCards } from "@/components/ui/radio-cards";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { Select } from "@/components/ui/select";
@@ -167,8 +166,6 @@ export function StyleguideDemos() {
                 options={[
                   { value: "recomandate", label: "Recomandate" },
                   { value: "noi", label: "Cele mai noi" },
-                  { value: "pret-crescator", label: "Preț crescător" },
-                  { value: "pret-descrescator", label: "Preț descrescător" },
                   { value: "rating", label: "Rating" },
                 ]}
               />
@@ -397,11 +394,6 @@ export function StyleguideDemos() {
           <RatingStars value={3.2} size="lg" />
           <RatingStars value={5} count={1} size="sm" />
           <RatingStars value={null} />
-        </Row>
-        <Row label="Preț">
-          <Price price={4900} />
-          <Price price={21900} size="xl" />
-          <Price price={6900} size="sm" />
         </Row>
       </Section>
 

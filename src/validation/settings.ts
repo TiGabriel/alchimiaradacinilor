@@ -102,8 +102,6 @@ export const settingSchemas = {
     aroma: z.number().min(0).max(10),
     tag: z.number().min(0).max(10),
     productType: z.number().min(0).max(10),
-    /** Points subtracted from products above the chosen budget. */
-    budgetPenalty: z.number().min(0).max(50),
     /** Weight of one selected need on /descopera/[nevoie]. */
     needSelection: z.number().min(0).max(10),
     /** Personal context (only with PERSONALIZATION consent). */
@@ -142,7 +140,7 @@ export const settingSchemas = {
       )
       .min(1, "Cel puțin un domeniu.")
       .max(10),
-    /** Shown under every "Cumpără de pe doTERRA" button on the product page. */
+    /** Shown under every "Vezi prețul pe doTERRA" button on the product page. */
     disclosureShort: z.string().trim().min(10).max(300),
     /** Shown on /cum-cumpar and in the terms. */
     disclosureLong: z.string().trim().min(10).max(2000),
@@ -198,7 +196,6 @@ export const settingDefaults: { [K in SettingKey]: SettingValue<K> } = {
     aroma: 1.5,
     tag: 1,
     productType: 1.5,
-    budgetPenalty: 12,
     needSelection: 3,
     wishlistAffinity: 1,
     routineAffinity: 1,
@@ -228,7 +225,7 @@ export const settingDefaults: { [K in SettingKey]: SettingValue<K> } = {
     disclosureShort:
       "Link de recomandare: dacă îl cumperi prin el, primim o recompensă de la doTERRA. Prețul pentru tine rămâne același.",
     disclosureLong:
-      "Butoanele „Cumpără de pe doTERRA” de pe acest site sunt linkuri de recomandare. Dacă deschizi un produs prin ele și îl cumperi, Alchimia Rădăcinilor primește o recompensă de la doTERRA. Pentru tine prețul și condițiile de cumpărare rămân aceleași, iar comanda o plasezi direct la doTERRA. Numărăm de câte ori este apăsat fiecare buton, fără să păstrăm date despre tine.",
+      "Butoanele „Vezi prețul pe doTERRA” de pe acest site sunt linkuri de recomandare. Dacă deschizi un produs prin ele și îl cumperi, Alchimia Rădăcinilor primește o recompensă de la doTERRA. Pentru tine prețul și condițiile de cumpărare rămân aceleași, iar comanda o plasezi direct la doTERRA. Numărăm de câte ori este apăsat fiecare buton, fără să păstrăm date despre tine.",
   },
   theme: { colors: DEFAULT_PALETTE, presets: [] },
 };

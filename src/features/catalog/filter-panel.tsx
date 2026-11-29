@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 
 import {
   Accordion,
@@ -8,9 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { cn } from "@/lib/utils";
 import type { Facets, FacetOption, MultiFacet } from "@/services/catalog/listing";
@@ -75,67 +73,6 @@ function MultiFacetList({ facet, options }: { facet: MultiFacet; options: FacetO
   );
 }
 
-function PriceFilter({ bounds }: { bounds: { min: number; max: number } }) {
-  const { filters, update } = useCatalogState();
-  const id = useId();
-  const [min, setMin] = useState(filters.pretMin?.toString() ?? "");
-  const [max, setMax] = useState(filters.pretMax?.toString() ?? "");
-
-  const apply = () => {
-    const toValue = (v: string) => (v.trim() === "" ? null : Math.max(0, Math.round(Number(v))));
-    const pretMin = toValue(min);
-    const pretMax = toValue(max);
-    if (pretMin === filters.pretMin && pretMax === filters.pretMax) return;
-    if ((pretMin != null && Number.isNaN(pretMin)) || (pretMax != null && Number.isNaN(pretMax)))
-      return;
-    update({ pretMin, pretMax });
-  };
-
-  return (
-    <form
-      className="flex flex-col gap-3"
-      onSubmit={(e) => {
-        e.preventDefault();
-        apply();
-      }}
-    >
-      <div className="flex items-center gap-2">
-        <label htmlFor={`${id}-min`} className="sr-only">
-          Preț minim (RON)
-        </label>
-        <Input
-          id={`${id}-min`}
-          inputMode="numeric"
-          placeholder={`${bounds.min}`}
-          value={min}
-          onChange={(e) => setMin(e.target.value.replace(/[^0-9]/g, ""))}
-          onBlur={apply}
-          className="h-10 px-3"
-        />
-        <span aria-hidden className="text-ink-muted">
-          –
-        </span>
-        <label htmlFor={`${id}-max`} className="sr-only">
-          Preț maxim (RON)
-        </label>
-        <Input
-          id={`${id}-max`}
-          inputMode="numeric"
-          placeholder={`${bounds.max}`}
-          value={max}
-          onChange={(e) => setMax(e.target.value.replace(/[^0-9]/g, ""))}
-          onBlur={apply}
-          className="h-10 px-3"
-        />
-        <span className="text-sm text-ink-muted">RON</span>
-      </div>
-      <Button type="submit" size="sm" variant="outline" className="self-start">
-        Aplică
-      </Button>
-    </form>
-  );
-}
-
 function RatingFilter({ options }: { options: FacetOption[] }) {
   const { filters, update } = useCatalogState();
   return (
@@ -177,18 +114,10 @@ export function FilterPanel({ facets, showCategory }: FilterPanelProps) {
     ? ["categorie", "nevoie", "aroma", "brand", "eticheta"]
     : ["nevoie", "aroma", "brand", "eticheta"];
   const sections = order.filter((facet) => facets[facet].length > 0);
-  const defaultOpen = ["pret", ...sections.slice(0, 3)];
+  const defaultOpen = sections.slice(0, 3);
 
   return (
     <Accordion type="multiple" defaultValue={defaultOpen} className="border-t border-line">
-      {facets.price ? (
-        <AccordionItem value="pret">
-          <AccordionTrigger className="py-4 text-base">Preț</AccordionTrigger>
-          <AccordionContent className="pb-5">
-            <PriceFilter key={`${filters.pretMin}-${filters.pretMax}`} bounds={facets.price} />
-          </AccordionContent>
-        </AccordionItem>
-      ) : null}
       {sections.map((facet) => (
         <AccordionItem key={facet} value={facet}>
           <AccordionTrigger className="py-4 text-base">

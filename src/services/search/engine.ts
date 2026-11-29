@@ -23,7 +23,7 @@ export type SearchDocument = {
   keywords?: string[];
   /** Multiplies the score (default 1). */
   boost?: number;
-  /** Opaque payload for the UI (price, image…). */
+  /** Opaque payload for the UI (image, tone…). */
   meta?: Record<string, unknown>;
 };
 

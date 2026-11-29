@@ -21,11 +21,11 @@ async function setupQuiz() {
 
   const lavender = await makeProduct({ slug: "lavender" });
   const lemon = await makeProduct({ slug: "lemon" });
-  const blend = await makeProduct({ slug: "blend", price: 7900 });
+  const kit = await makeProduct({ slug: "kit", productType: "KIT" });
   await db.productNeed.createMany({
     data: [
       { productId: lavender.id, needId: seara.id, relevance: 3 },
-      { productId: blend.id, needId: seara.id, relevance: 2 },
+      { productId: kit.id, needId: seara.id, relevance: 2 },
       { productId: lemon.id, needId: energie.id, relevance: 3 },
     ],
   });
@@ -47,8 +47,8 @@ async function setupQuiz() {
   const q2 = await db.quizQuestion.create({
     data: {
       quizId: quiz.id,
-      key: "buget",
-      text: "Buget",
+      key: "cate-produse",
+      text: "Cu câte produse vrei să începi?",
       type: "SINGLE_CHOICE",
       required: false,
       position: 1,
@@ -78,15 +78,20 @@ async function setupQuiz() {
       needs: { create: { needId: energie.id, weight: 3 } },
     },
   });
-  const aCheap = await db.quizAnswer.create({
-    data: { questionId: q2.id, key: "ieftin", text: "Până în 60 lei", maxPrice: 6000 },
+  const aFuller = await db.quizAnswer.create({
+    data: {
+      questionId: q2.id,
+      key: "set-complet",
+      text: "Vreau un set mai complet",
+      productTypes: { create: { productType: "KIT", weight: 5 } },
+    },
   });
   const aAny = await db.quizAnswer.create({
-    data: { questionId: q2.id, key: "oricat", text: "Nu contează" },
+    data: { questionId: q2.id, key: "nu-conteaza", text: "Nu contează" },
   });
   return {
-    products: { lavender, lemon, blend },
-    answers: { aSeara, aFloral, aEnergie, aCheap, aAny },
+    products: { lavender, lemon, kit },
+    answers: { aSeara, aFloral, aEnergie, aFuller, aAny },
   };
 }
 
@@ -105,10 +110,7 @@ describe("quiz submission", () => {
     });
     expect(saved.userId).toBe(user.id);
     expect(saved.answers).toHaveLength(2);
-    expect(saved.products.map((p) => p.productId)).toEqual([
-      products.lavender.id,
-      products.blend.id,
-    ]);
+    expect(saved.products.map((p) => p.productId)).toEqual([products.lavender.id, products.kit.id]);
     expect(saved.products[0]).toMatchObject({
       rank: 1,
       reason: "Recomandat pentru că ai ales: Seară + Floral.",
@@ -120,49 +122,49 @@ describe("quiz submission", () => {
     expect(view?.answers).toEqual(["Somn / seară", "Floral"]);
   });
 
-  it("applies the budget stored on the answer (a penalty, not an exclusion)", async () => {
+  it("lets how many products to start with steer the product type", async () => {
     const { products, answers } = await setupQuiz();
     // Pin the multipliers so the arithmetic below does not depend on defaults.
     await db.siteSetting.create({
       data: {
         key: "recommendation",
-        value: { ...settingDefaults.recommendation, need: 2, budgetPenalty: 6 },
+        value: { ...settingDefaults.recommendation, need: 2, productType: 1.5 },
       },
     });
     const anonymousId = "anon-123456789012345678";
-    const noBudget = await submitQuiz({
+    const noPreference = await submitQuiz({
       answerIds: [answers.aSeara.id, answers.aAny.id],
       anonymousId,
     });
-    const cheap = await submitQuiz({
-      answerIds: [answers.aSeara.id, answers.aCheap.id],
+    const fuller = await submitQuiz({
+      answerIds: [answers.aSeara.id, answers.aFuller.id],
       anonymousId,
     });
     const score = async (resultId: string) =>
       (
         await db.quizResultProduct.findFirstOrThrow({
-          where: { resultId, productId: products.blend.id },
+          where: { resultId, productId: products.kit.id },
         })
       ).score;
 
-    // 79 lei blend vs a 60 lei ceiling: 12 points − 6 budget penalty.
-    expect(await score(noBudget.resultId)).toBe(1200);
-    expect(await score(cheap.resultId)).toBe(600);
+    // Seară on the kit: 3 × 2 × 2 = 12; a fuller set adds KIT 5 × 1.5 = 7.5 and passes lavender (18).
+    expect(await score(noPreference.resultId)).toBe(1200);
+    expect(await score(fuller.resultId)).toBe(1950);
     const ranked = await db.quizResultProduct.findMany({
-      where: { resultId: cheap.resultId },
+      where: { resultId: fuller.resultId },
       orderBy: { rank: "asc" },
     });
-    expect(ranked.map((p) => p.productId)).toEqual([products.lavender.id, products.blend.id]);
+    expect(ranked.map((p) => p.productId)).toEqual([products.kit.id, products.lavender.id]);
   });
 
   it("rejects unknown answers and missing required questions", async () => {
     const { answers } = await setupQuiz();
-    await expect(submitQuiz({ answerIds: [answers.aCheap.id] })).rejects.toBeInstanceOf(QuizError);
+    await expect(submitQuiz({ answerIds: [answers.aFuller.id] })).rejects.toBeInstanceOf(QuizError);
     await expect(
       submitQuiz({ answerIds: ["01900000-0000-7000-8000-000000000000"] }),
     ).rejects.toBeInstanceOf(QuizError);
     await expect(
-      submitQuiz({ answerIds: [answers.aSeara.id, answers.aCheap.id, answers.aAny.id] }),
+      submitQuiz({ answerIds: [answers.aSeara.id, answers.aFuller.id, answers.aAny.id] }),
     ).rejects.toThrow(/un singur răspuns/);
   });
 
@@ -191,7 +193,7 @@ describe("personal context requires consent", () => {
   it("uses the wishlist only after PERSONALIZATION consent", async () => {
     const { products } = await setupQuiz();
     const user = await makeUser();
-    await toggleUserWishlist(user.id, products.blend.id);
+    await toggleUserWishlist(user.id, products.kit.id);
     const criteria = {
       signals: [{ kind: "need" as const, key: "seara", label: "Seară", weight: 1 }],
     };
@@ -201,7 +203,7 @@ describe("personal context requires consent", () => {
 
     await setPersonalizationConsent(user.id, true, meta);
     const withConsent = await recommendProducts(criteria, { limit: 5, userId: user.id });
-    const blend = withConsent.find((r) => r.product.id === products.blend.id);
-    expect(blend?.explanation).toContain("produsele tale salvate");
+    const kit = withConsent.find((r) => r.product.id === products.kit.id);
+    expect(kit?.explanation).toContain("produsele tale salvate");
   });
 });

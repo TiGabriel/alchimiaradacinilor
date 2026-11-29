@@ -16,7 +16,6 @@ import {
 } from "@/features/admin/ui";
 import { requirePermission } from "@/features/auth/session";
 import { ProductType } from "@/generated/prisma/enums";
-import { formatMoney } from "@/lib/money";
 import { listAdminProducts, type ProductListFilter } from "@/services/admin/products";
 import { productTypeLabels } from "@/validation/product";
 
@@ -115,7 +114,6 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
             <th className={th}>Produs</th>
             <th className={th}>SKU</th>
             <th className={th}>Categorie</th>
-            <th className={`${th} text-right`}>Preț doTERRA</th>
             <th className={th}>Link doTERRA</th>
             <th className={th}>Stare</th>
           </tr>
@@ -151,7 +149,6 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
               </td>
               <td className={`${td} font-mono text-xs`}>{p.sku}</td>
               <td className={td}>{p.category.name}</td>
-              <td className={`${td} text-right tabular-nums`}>{formatMoney(p.price)}</td>
               <td className={td}>
                 <LinkStatus url={p.referralUrl} status={p.linkStatus} />
               </td>
@@ -164,7 +161,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
           ))}
           {products.length === 0 ? (
             <tr>
-              <td colSpan={6} className="px-4 py-10 text-center text-ink-muted">
+              <td colSpan={5} className="px-4 py-10 text-center text-ink-muted">
                 Niciun produs pentru filtrele alese.
               </td>
             </tr>

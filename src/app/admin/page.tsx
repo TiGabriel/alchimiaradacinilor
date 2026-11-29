@@ -88,7 +88,7 @@ export default async function AdminDashboard() {
           {d.outbound.withoutLink === 1
             ? "Un produs activ nu are încă link doTERRA"
             : `${d.outbound.withoutLink} produse active nu au încă link doTERRA`}{" "}
-          și afișează „Link în curând”.{" "}
+          și afișează „Link indisponibil momentan”.{" "}
           <Link
             href="/admin/produse?link=fara"
             className="font-semibold text-forest hover:underline"
@@ -135,7 +135,7 @@ export default async function AdminDashboard() {
       <div className="grid gap-6 lg:grid-cols-2">
         <AdminCard title="Cele mai accesate produse pe doTERRA">
           <BarList
-            caption={`Clicuri pe „Cumpără de pe doTERRA” în ultimele ${d.days} de zile`}
+            caption={`Clicuri pe „Vezi prețul pe doTERRA” în ultimele ${d.days} de zile`}
             empty="Încă nu a fost apăsat niciun buton spre doTERRA."
             data={d.outbound.topProducts}
           />

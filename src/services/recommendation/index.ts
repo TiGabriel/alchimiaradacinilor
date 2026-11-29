@@ -31,7 +31,6 @@ export const loadProductCandidates = cache(async (): Promise<ProductCandidate[]>
     select: {
       id: true,
       name: true,
-      price: true,
       active: true,
       featured: true,
       rating: true,
@@ -45,7 +44,6 @@ export const loadProductCandidates = cache(async (): Promise<ProductCandidate[]>
   return rows.map((r) => ({
     id: r.id,
     name: r.name,
-    price: r.price,
     active: r.active,
     featured: r.featured,
     rating: r.rating,
