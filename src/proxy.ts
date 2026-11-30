@@ -18,6 +18,11 @@ const PUBLIC_ACCOUNT_PATHS = [
   "/cont/resetare-parola",
   "/cont/verificare-email",
 ];
+/**
+ * Former shop pages inside the protected areas. They are left to the 301s in
+ * next.config.ts, so old links get a permanent redirect instead of a login page.
+ */
+const RETIRED_PATHS = ["/cont/comenzi", "/cont/adrese", "/admin/comenzi", "/admin/cupoane"];
 
 const under = (pathname: string, prefix: string) =>
   pathname === prefix || pathname.startsWith(`${prefix}/`);
@@ -26,6 +31,7 @@ function needsLogin(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (!PROTECTED_PREFIXES.some((p) => under(pathname, p))) return false;
   if (PUBLIC_ACCOUNT_PATHS.some((p) => under(pathname, p))) return false;
+  if (RETIRED_PATHS.some((p) => under(pathname, p))) return false;
   return !request.cookies.has("ar_session");
 }
 
