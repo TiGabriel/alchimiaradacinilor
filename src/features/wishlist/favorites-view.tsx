@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ProductGridSkeleton } from "@/components/states/skeletons";
-import { DoterraButton } from "@/features/catalog/doterra-button";
 import { ProductCard } from "@/features/catalog/product-card";
 import { pluralRo } from "@/lib/plural";
 import type { ProductCardData } from "@/services/catalog/product-types";
@@ -73,8 +72,7 @@ export function FavoritesView() {
       <ul className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
         {products.map((product) => (
           <li key={product.id} className="flex flex-col gap-3">
-            <ProductCard product={product} />
-            <DoterraButton product={product} source="favorite" size="sm" block />
+            <ProductCard product={product} source="favorite" />
             <Button size="sm" variant="ghost" onClick={() => remove(product.id)}>
               <X aria-hidden /> Elimină din favorite
             </Button>

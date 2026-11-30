@@ -10,6 +10,7 @@ import { SmartImage } from "@/components/media/smart-image";
 import { RatingStars } from "@/components/ui/rating-stars";
 import { WishlistButton } from "@/features/wishlist/wishlist-button";
 import { cn } from "@/lib/utils";
+import type { OutboundSource } from "@/services/affiliate/links";
 import { productHref, type ProductCardData } from "@/services/catalog/product-types";
 
 import { DoterraButton } from "./doterra-button";
@@ -24,6 +25,8 @@ type ProductCardProps = {
   className?: string;
   /** Why it was recommended ("Recomandat pentru că ai ales: …"). */
   reason?: string | null;
+  /** The page the card is on, counted with a click on its doTERRA button. */
+  source?: OutboundSource;
 };
 
 /**
@@ -36,6 +39,7 @@ export function ProductCard({
   sizes = "(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw",
   className,
   reason,
+  source = "lista",
 }: ProductCardProps) {
   const [quickView, setQuickView] = useState(false);
   const href = productHref(product);
@@ -119,10 +123,10 @@ export function ProductCard({
             className="mt-0.5"
           />
         ) : null}
-        {/* Above the card's full-size link overlay, so it stays clickable. */}
+        {/* The card's only doTERRA button; above its full-size link overlay, so it stays clickable. */}
         <DoterraButton
           product={product}
-          source="lista"
+          source={source}
           size="sm"
           block
           className="relative z-10 mt-auto pt-2"

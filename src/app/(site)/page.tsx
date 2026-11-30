@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/features/auth/session";
-import { DoterraButton } from "@/features/catalog/doterra-button";
 import { ProductCard } from "@/features/catalog/product-card";
 import { CategoryTiles } from "@/features/discover/category-cards";
 import { NeedPicker } from "@/features/discover/need-picker";
@@ -119,8 +118,12 @@ export default async function HomePage() {
             >
               {linked.map((product, index) => (
                 <StaggerItem as="li" key={product.id} className="flex flex-col gap-3">
-                  <ProductCard product={product} priority={index < 2} className="flex-1" />
-                  <DoterraButton product={product} source="acasa" size="sm" block />
+                  <ProductCard
+                    product={product}
+                    priority={index < 2}
+                    source="acasa"
+                    className="flex-1"
+                  />
                 </StaggerItem>
               ))}
             </Stagger>

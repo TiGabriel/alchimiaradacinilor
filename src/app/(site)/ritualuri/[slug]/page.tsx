@@ -12,7 +12,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/ui/markdown";
 import { getCurrentUser } from "@/features/auth/session";
-import { DoterraButton } from "@/features/catalog/doterra-button";
 import { ProductCard } from "@/features/catalog/product-card";
 import { SaveRoutineButton } from "@/features/routines/routine-actions";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
@@ -197,8 +196,11 @@ export default async function RoutinePage(props: Props) {
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8">
             {routine.productItems.map(({ product, optional, note }) => (
               <li key={product.id} className="flex flex-col gap-2">
-                <ProductCard product={product} sizes="(min-width: 1024px) 15vw, 45vw" />
-                <DoterraButton product={product} source="ritual" size="sm" block />
+                <ProductCard
+                  product={product}
+                  source="ritual"
+                  sizes="(min-width: 1024px) 15vw, 45vw"
+                />
                 {optional ? (
                   <Badge variant="outline" size="sm" className="self-start">
                     Opțional
